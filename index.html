@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareDesk Hospital Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">+</div>
+          <div>
+            <strong>CareDesk</strong>
+            <span>Hospital Suite</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-link active" data-view="dashboard" type="button">Dashboard</button>
+          <button class="nav-link" data-view="patients" type="button">Patients</button>
+          <button class="nav-link" data-view="appointments" type="button">Appointments</button>
+          <button class="nav-link" data-view="doctors" type="button">Doctors</button>
+          <button class="nav-link" data-view="beds" type="button">Beds</button>
+          <button class="nav-link" data-view="pharmacy" type="button">Pharmacy</button>
+          <button class="nav-link" data-view="billing" type="button">Billing</button>
+          <button class="nav-link" data-view="reports" type="button">Reports</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Hospital operations</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <span>Search</span>
+              <input id="globalSearch" type="search" placeholder="Name, ID, department..." />
+            </label>
+            <button class="ghost-button" id="resetDemo" type="button">Reset demo</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard">
+          <div class="metric-grid" id="metrics"></div>
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Today</h2>
+                <span id="todayDate"></span>
+              </div>
+              <div class="timeline" id="todayAppointments"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Bed Status</h2>
+                <span id="bedSummary"></span>
+              </div>
+              <div class="bed-map" id="bedMap"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="patients">
+          <div class="split-layout">
+            <form class="form-panel" id="patientForm">
+              <div class="panel-heading">
+                <h2>Add Patient</h2>
+              </div>
+              <div class="form-grid">
+                <label>Full name<input required name="name" placeholder="Aarav Mehta" /></label>
+                <label>Age<input required min="0" name="age" type="number" placeholder="42" /></label>
+                <label>Gender<select required name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+                <label>Phone<input required name="phone" placeholder="+91 90000 00000" /></label>
+                <label>Condition<input required name="condition" placeholder="Fever, fracture..." /></label>
+                <label>Priority<select required name="priority"><option>Stable</option><option>Observation</option><option>Critical</option></select></label>
+              </div>
+              <button class="primary-button" type="submit">Register patient</button>
+            </form>
+            <section class="panel table-panel">
+              <div class="panel-heading">
+                <h2>Patient Registry</h2>
+                <span id="patientCount"></span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Condition</th><th>Status</th><th></th></tr></thead>
+                  <tbody id="patientRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="appointments">
+          <div class="split-layout">
+            <form class="form-panel" id="appointmentForm">
+              <div class="panel-heading"><h2>Schedule Appointment</h2></div>
+              <div class="form-grid">
+                <label>Patient<select required name="patientId" id="appointmentPatient"></select></label>
+                <label>Doctor<select required name="doctorId" id="appointmentDoctor"></select></label>
+                <label>Date<input required name="date" type="date" /></label>
+                <label>Time<input required name="time" type="time" /></label>
+                <label>Purpose<input required name="purpose" placeholder="Consultation" /></label>
+                <label>Status<select required name="status"><option>Scheduled</option><option>Checked in</option><option>Completed</option></select></label>
+              </div>
+              <button class="primary-button" type="submit">Book appointment</button>
+            </form>
+            <section class="panel table-panel">
+              <div class="panel-heading"><h2>Appointments</h2><span id="appointmentCount"></span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th></th></tr></thead>
+                  <tbody id="appointmentRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="doctors">
+          <div class="split-layout">
+            <form class="form-panel" id="doctorForm">
+              <div class="panel-heading"><h2>Add Doctor</h2></div>
+              <div class="form-grid">
+                <label>Name<input required name="name" placeholder="Dr. Nisha Rao" /></label>
+                <label>Department<input required name="department" placeholder="Cardiology" /></label>
+                <label>Shift<select required name="shift"><option>Morning</option><option>Evening</option><option>Night</option></select></label>
+                <label>Room<input required name="room" placeholder="OPD 3" /></label>
+              </div>
+              <button class="primary-button" type="submit">Add doctor</button>
+            </form>
+            <section class="panel card-list-panel">
+              <div class="panel-heading"><h2>Care Team</h2><span id="doctorCount"></span></div>
+              <div class="doctor-grid" id="doctorCards"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="beds">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Bed Management</h2>
+              <span>Click a bed to cycle status</span>
+            </div>
+            <div class="legend">
+              <span><i class="dot available"></i>Available</span>
+              <span><i class="dot occupied"></i>Occupied</span>
+              <span><i class="dot cleaning"></i>Cleaning</span>
+              <span><i class="dot maintenance"></i>Maintenance</span>
+            </div>
+            <div class="bed-control-grid" id="bedControlGrid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="pharmacy">
+          <div class="split-layout">
+            <form class="form-panel" id="medicineForm">
+              <div class="panel-heading"><h2>Add Medicine</h2></div>
+              <div class="form-grid">
+                <label>Name<input required name="name" placeholder="Paracetamol" /></label>
+                <label>Stock<input required min="0" name="stock" type="number" /></label>
+                <label>Unit price<input required min="0" name="price" type="number" /></label>
+                <label>Supplier<input required name="supplier" placeholder="MedSupply Co." /></label>
+              </div>
+              <button class="primary-button" type="submit">Save medicine</button>
+            </form>
+            <section class="panel table-panel">
+              <div class="panel-heading"><h2>Pharmacy Stock</h2><span id="medicineCount"></span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Medicine</th><th>Stock</th><th>Price</th><th>Supplier</th><th></th></tr></thead>
+                  <tbody id="medicineRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="billing">
+          <div class="split-layout">
+            <form class="form-panel" id="billForm">
+              <div class="panel-heading"><h2>Create Bill</h2></div>
+              <div class="form-grid">
+                <label>Patient<select required name="patientId" id="billPatient"></select></label>
+                <label>Service<input required name="service" placeholder="Consultation" /></label>
+                <label>Amount<input required min="0" name="amount" type="number" /></label>
+                <label>Status<select required name="status"><option>Unpaid</option><option>Paid</option><option>Insurance</option></select></label>
+              </div>
+              <button class="primary-button" type="submit">Generate bill</button>
+            </form>
+            <section class="panel table-panel">
+              <div class="panel-heading"><h2>Billing</h2><span id="billingTotal"></span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Bill</th><th>Patient</th><th>Service</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+                  <tbody id="billRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="reports">
+          <div class="report-grid" id="reportGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
